@@ -97,3 +97,5 @@ void AYourActor::YourFunction()
 Blueprint Alternative
 * Create a function in your Actor Blueprint with the same name as in the Command DataTable.
 * No need to handle GameThread manually in BP.
+
+[[https://github.com/marcolorusso/MurMurDocs/blob/main/images/BP_example.jpg|alt=BP_example]]
