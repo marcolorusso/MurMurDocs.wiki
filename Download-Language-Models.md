@@ -2,6 +2,7 @@ In this section, you will learn how to **download and set up Vosk language model
 
 Vosk models are required for the plugin to recognize speech in different languages.  
 Each model contains the acoustic and language data needed for offline speech recognition.
+**Note:** Vosk supports **one language model at a time**, but it is possible to **switch models at runtime**, so you can download multiple models and change them as needed during gameplay.
 
 ---
 
