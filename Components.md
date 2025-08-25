@@ -99,3 +99,5 @@ Blueprint Alternative
 * No need to handle GameThread manually in BP.
 
 [[https://github.com/marcolorusso/MurMurDocs/blob/main/images/BP_example.jpg|alt=BP_example]]
+
+Next: [Advanced Usage](./Advanced%20Usage)
