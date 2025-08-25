@@ -24,7 +24,7 @@ Create a DataTable to map each **language** to its **Vosk model path**.
 
 ## 2. Voice Commands DataTable (optional but recommended)
 
-This DataTable is used to **associate a recognized phrase** with a **command or function** in your game.  
+> This DataTable is used to **associate a recognized phrase** with a **command or function** in your game.  
 
 - **Row Structure:** `VoiceCommandData`  
   - **Language:** Language enum (to filter commands by language)  
@@ -32,8 +32,7 @@ This DataTable is used to **associate a recognized phrase** with a **command or 
   - **CommandName:** The name of the function or action to trigger  
   - **IncludeInGrammar:** Whether to include this phrase in the recognition grammar  
 
-> This table is optional, but highly recommended.  
-> Detailed explanation of the fields is provided in the dedicated **Voice Commands** section.
+> This table is optional, but highly recommended. Detailed explanation of the fields is provided in the dedicated **Voice Commands** section.
 
 ---
 
