@@ -9,14 +9,16 @@ Create a DataTable to map each **language** to its **Vosk model path**.
 
 - **Row Structure:** `VoxLanguageModelData`  
   - **Language:** Enum with the languages supported by Vosk  
-  - **ModelPath:** Path to the corresponding Vosk model  
+  - **ModelPath:** Path to the corresponding Vosk model **relative to the project's `Content/` folder**  
 
 **Example Table:**
 
+[[https://github.com/marcolorusso/MurMurDocs/blob/main/images/DT_models.jpg|alt=DT_models]]
+
 | Language | ModelPath                                    |
 |----------|---------------------------------------------|
-| English       | Content/VoskModels/vosk-model-small-en-us-0.15 |
-| Italian      | Content/VoskModels/vosk-model-small-it-0.4    |
+| English       | VoskModels/vosk-model-small-en-us-0.15 |
+| Italian      | VoskModels/vosk-model-small-it-0.4    |
 
 > This DataTable tells the plugin **where to find the model** corresponding to each specific language.
 
