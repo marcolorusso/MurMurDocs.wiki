@@ -19,6 +19,6 @@ This page explains how to **enable the MurMur plugin** and configure the **micro
 bEnabled=True
 ```
 
-Next: (./Download%20Language%20Models)
+Next: [Download Languade Models](./Download%20Language%20Models)
 
 
