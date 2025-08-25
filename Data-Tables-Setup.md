@@ -38,4 +38,4 @@ Create a DataTable to map each **language** to its **Vosk model path**.
 
 ---
 
-Next: [Components Setup](./Components-Setup)
+Next: [Components](./Components)
