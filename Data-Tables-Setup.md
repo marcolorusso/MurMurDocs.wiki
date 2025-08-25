@@ -18,7 +18,7 @@ Create a DataTable to map each **language** to its **Vosk model path**.
 | English       | Content/VoskModels/vosk-model-small-en-us-0.15 |
 | Italian      | Content/VoskModels/vosk-model-small-it-0.4    |
 
-> > This DataTable tells the plugin **where to find the model** corresponding to each specific language.
+> This DataTable tells the plugin **where to find the model** corresponding to each specific language.
 
 ---
 
@@ -32,7 +32,9 @@ Create a DataTable to map each **language** to its **Vosk model path**.
   - **CommandName:** The name of the function or action to trigger  
   - **IncludeInGrammar:** Whether to include this phrase in the recognition grammar  
 
-> This table is optional, but highly recommended. Detailed explanation of the fields is provided in the dedicated **Voice Commands** section.
+> This table is optional, but highly recommended.
+
+> Detailed explanation of the fields is provided in the dedicated **Voice Commands** section.
 
 ---
 
