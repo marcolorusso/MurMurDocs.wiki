@@ -46,4 +46,59 @@ void AMyActor::OnVoicePartial(const FString& PartialText)
 
 > Note: You do not need to handle the GameThread in Blueprint; it is managed automatically.
 
+---
 
+## VoxEngineSubsystem
+
+The `UVoxEngineSubsystem` is the **core GameInstance subsystem** of the MurMur plugin.  
+It manages the interaction between the engine, the microphone input, and the `VoskSpeechComponent` currently registered with the subsystem.
+
+---
+
+### Main Responsibilities
+
+- **Register and manage a single VoskSpeechComponent**  
+  - `RegisterSpeechComponent(UVoskSpeechComponent* InSpeechComponent)`  
+  - `GetSpeechComponent()` returns the currently registered component.
+
+- **Language Management**  
+  - `SetCurrentLanguage(EVoskLanguage NewLanguage)`  
+  - `GetCurrentLanguage()`  
+  - `GetAvailableLanguages()`  
+  - Delegate: `OnLanguageChanged` (triggered when the language is changed)  
+  - `RegisterAvailableLanguages()` allows registering supported languages.  
+  - `SaveLanguage()` / `LoadLanguage()` for persistence.
+
+- **Input Device Management**  
+  - `SetCurrentInputDevice(FString DeviceName, int32 DeviceIndex)`  
+  - `GetCurrentInputDevice() / GetCurrentInputDeviceIndex()`  
+  - `IsCapturing() / SetCapturing()`  
+  - Delegate: `OnInputDeviceChanged`
+
+- **Recognition Buffer**  
+  - `AccumulateResultBuffer(const FVoskRecognitionResult& Result)` stores recognized text over time.  
+  - `ResultBuffer` and `LastProcessedText` hold the accumulated or last processed recognition text (mainly for visualization).
+
+---
+
+### Usage Tips
+
+- Access the subsystem from **any Actor or component** via:
+
+```cpp
+UVoxEngineSubsystem* VoxSubsystem = = GetWorld()->GetGameInstance()->GetSubsystem<UVoxEngineSubsystem>();
+```
+
+Use it for:
+* Switching the current language at runtime.
+* Accessing or changing the microphone input device.
+* Querying or registering the active VoskSpeechComponent.
+
+Delegates (OnLanguageChanged, OnInputDeviceChanged) allow subscribing to events globally, making it useful for UI updates or dynamic logic.
+
+The VoxEngineSubsystem is the central hub for advanced voice recognition usage.
+Most custom logic, runtime language switching, or input device handling should go through this subsystem rather than directly via individual VoskSpeechComponent.
+
+
+> **Important:** Currently, the subsystem supports **only one `VoskSpeechComponent` at a time**.
+> The registered component handles all voice recognition, command binding, and audio capture. In future versions, the system may support **multiple `VoskSpeechComponent` instances**
