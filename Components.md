@@ -88,10 +88,12 @@ void AYourActor::YourFunction()
         {
             if (IsValid(this))
             {
-                // Implementation here
+                // Safe execution here
             }
         });
+        return;
     }
+    // Eventually, normal execution here
 }
 ```
 Blueprint Alternative
