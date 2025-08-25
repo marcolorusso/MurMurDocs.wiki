@@ -14,4 +14,4 @@ This wiki contains the full documentation for the **Unreal Engine Voice Recognit
 
 ---
 
-✅ Start here: [Configuration](./Plugin%20Setup)
+✅ Start here: [Plugin Setup](./Plugin%20Setup)
