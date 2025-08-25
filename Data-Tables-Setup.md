@@ -34,6 +34,10 @@ Create a DataTable to map each **language** to its **Vosk model path**.
   - **CommandName:** The name of the function or action to trigger  
   - **IncludeInGrammar:** Whether to include this phrase in the recognition grammar  
 
+**Example Table:**
+
+[[https://github.com/marcolorusso/MurMurDocs/blob/main/images/DT_commands.jpg|alt=DT_commands]]
+
 > This table is optional, but highly recommended.
 
 > Detailed explanation of the fields is provided in the dedicated **Voice Commands** section.
