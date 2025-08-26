@@ -9,7 +9,7 @@ This wiki contains the full documentation for the **Unreal Engine Voice Recognit
 - [Data Tables Setup](./Data%20Tables%20Setup)  
 - [Components](./Components)  
 - [Advanced Usage](./Advanced%20Usage)
-- [Packaged Build](./Packaged%20Build)
+- [Packaged Build Setup](./Packaged%20Build%20Setup)
 - [FAQ](./FAQ)  
 - [Support](./Support)  
 
