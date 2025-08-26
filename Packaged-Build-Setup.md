@@ -11,11 +11,19 @@ To ensure the plugin works correctly in a packaged build, follow these steps:
 
    foreach (var dll in DLLs)
    {
-       RuntimeDependencies.Add(
-           Path.Combine("$(ProjectDir)", "Binaries", "Win64", dll),
-           Path.Combine(PluginBinariesPath, dll),
-           StagedFileType.NonUFS
-       );
+    string FullPath = Path.Combine(PluginBinariesPath, dll);
+    if (File.Exists(FullPath))
+    {
+        RuntimeDependencies.Add(
+            Path.Combine("$(ProjectDir)", "Binaries", "Win64", dll),
+            FullPath,
+            StagedFileType.NonUFS
+        );
+    }
+    else
+    {
+        System.Console.WriteLine($"Warning: {dll} not found in {PluginBinariesPath}. Skipping RuntimeDependency.");
+    }
    }
    ```
 
