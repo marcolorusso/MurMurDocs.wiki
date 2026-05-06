@@ -12,7 +12,18 @@ This page explains how to **enable the MurMur plugin** and configure the **micro
    - Tick the checkbox to enable the plugin  
      *(Editor restart needed)*
 
-3. **Add the following lines** to your project's `Config/DefaultEngine.ini`:
+3. **Copy required DLLs**
+
+Copy all DLL files from:
+```text
+[PluginFolder]/Source/ThirdParty/VoskLib/Bin/Win64
+```
+to
+```text
+[PluginFolder]/Binaries/Win64
+```
+
+4. **Add the following lines** to your project's `Config/DefaultEngine.ini`:
 
 ```ini
 [Voice]
