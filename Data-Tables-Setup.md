@@ -7,7 +7,7 @@ DataTables are used to map **Vosk models** to languages and optionally associate
 
 Create a DataTable to map each **language** to its **Vosk model path**.  
 
-- **Row Structure:** `VoxLanguageModelData`  
+- **Row Structure:** `LanguageModelData`  
   - **Language:** Enum with the languages supported by Vosk  
   - **ModelPath:** Path to the corresponding Vosk model **relative to the project's `Content/` folder**  
 
