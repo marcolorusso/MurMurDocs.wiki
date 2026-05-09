@@ -78,24 +78,41 @@ void YourFunction();
 * Function name must match exactly the CommandName in the DataTable.
 
 Implementation (.cpp):
+
+A recommended approach is to place the gameplay logic inside a lambda function, then execute it immediately if already running on the Game Thread, otherwise schedule it on the Game Thread using `AsyncTask`.
+
 ```cpp
 void AYourActor::YourFunction()
 {
+    UE_LOG(LogTemp, Log, TEXT("Voice command triggered"));
+
+    auto ExecuteCommand = [this]()
+    {
+        if (!IsValid(this))
+        {
+            return;
+        }
+
+        UWorld* World = GetWorld();
+        if (!IsValid(World))
+        {
+            return;
+        }
+
+        // Safe gameplay logic here.
+        // Example: spawn actors, update components, play effects, etc.
+    };
+
     if (!IsInGameThread())
     {
-        // Schedule execution on the Game Thread
-        AsyncTask(ENamedThreads::GameThread, [this]()
-        {
-            if (IsValid(this))
-            {
-                // Safe execution here
-            }
-        });
+        AsyncTask(ENamedThreads::GameThread, ExecuteCommand);
         return;
     }
-    // Eventually, normal execution here
+
+    ExecuteCommand();
 }
 ```
+
 Blueprint Alternative
 * Create a function in your Actor Blueprint with the same name as in the Command DataTable.
 * No need to handle GameThread manually in BP.
